@@ -1,3 +1,9 @@
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 import webbrowser
 import json
 from urllib.request import urlopen
@@ -5,7 +11,8 @@ from urllib.request import urlopen
 print("Let's find an old website.")
 site = input("Type a website URL: ")
 era = input("Type a year, month, and day, like 20150613: ") + "0000"
-url = f"https://archive.org{site}&timestamp={era}"
+url = f"https://archive.org/wayback/available?url={site}&timestamp={era}"
+print("Consultando:", url)
 response = urlopen(url)
 contents = response.read()
 text = contents.decode("utf-8")
